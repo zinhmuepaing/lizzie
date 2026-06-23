@@ -1,131 +1,122 @@
 <div align="center">
 
-<img src="Lizzie_Logo.png" alt="Lizzie" width="120" />
+<img src="Lizzie_Logo.png" alt="Lizzie" width="124" />
 
 # Lizzie
 
 **Your always-on AI companion for Windows — private by design.**
 
-Lizzie lives in your system tray. Polish any text, ask about anything on your screen,
-or let it drive your PC for you — narrated aloud, powered by Claude, and running
-almost entirely on your own machine.
+<a href="https://lizzie-kappa.vercel.app/">
+  <img src="https://readme-typing-svg.demolab.com/?font=Inter&weight=600&size=22&pause=800&color=EC4D25&center=true&vCenter=true&width=640&height=46&lines=Polish+any+text%2C+in+place;Ask+about+anything+on+your+screen;Let+it+drive+your+PC+for+you;Private+by+design" alt="Polish any text · Ask about your screen · Let it drive your PC · Private by design" />
+</a>
 
-### [⬇️ Download for Windows](https://github.com/zinhmuepaing/lizzie/releases/latest/download/LizzieSetup.exe)
+<br/>
 
-*Windows 10/11 (64-bit) · Free · Bring your own API key*
+[![Download for Windows](https://img.shields.io/badge/Download-for%20Windows-ec4d25?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/zinhmuepaing/lizzie/releases/latest/download/LizzieSetup.exe)
+[![Website](https://img.shields.io/badge/Website-lizzie--kappa.vercel.app-1d1d1f?style=for-the-badge&logo=vercel&logoColor=white)](https://lizzie-kappa.vercel.app/)
+
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
+![Price](https://img.shields.io/badge/Price-Free-2ea44f)
+![Powered by Claude](https://img.shields.io/badge/Powered%20by-Claude-D97757?logo=anthropic&logoColor=white)
 
 </div>
 
 ---
 
-## About
+Lizzie is a desktop overlay companion that's always one hotkey away. Instead of switching to
+a chat window, copying things back and forth, and losing your place, Lizzie comes to **you** —
+over whatever app you're already in.
 
-Lizzie is a desktop overlay companion that's always one hotkey away. Instead of
-switching to a chat window, copying things back and forth, and losing your place,
-Lizzie comes to **you** — over whatever app you're already in. It's built around
-three things you can do from anywhere on your desktop:
+## ✨ What it can do
 
 | | Feature | Hotkey | What it does |
 |---|---------|--------|--------------|
-| ✍️ | **Prompt Polisher** | `Ctrl + Shift + Space` | Select text in any app, hit the hotkey, and Lizzie rewrites it in place and pastes it back. |
-| 🎓 | **DeskTutor** | `Ctrl + Shift + S` | Ask a question by voice or text about whatever's on your screen. Lizzie answers by **drawing arrows and notes directly on your display**, and narrates the explanation out loud. |
-| 🤖 | **DeskPilot** | `Ctrl + Shift + A` | Tell Lizzie what you want done. It reads the screen, then **clicks, types, and launches apps** to carry out the task for you. |
+| ✍️ | **Prompt Polisher** | `Ctrl + Shift + Space` | Select text in any app, press the hotkey, and Lizzie rewrites it in place and pastes it back. |
+| 🎓 | **DeskTutor** | `Ctrl + Shift + S` | Ask by voice or text about whatever's on your screen. Lizzie answers by drawing arrows and notes right on your display, and reads it aloud. |
+| 🤖 | **DeskPilot** | `Ctrl + Shift + A` | Tell Lizzie what you want done. It reads the screen, then clicks, types, and launches apps to carry out the task. |
 
-## 🔒 Privacy-First
+> [!TIP]
+> Hold the **Right Alt** key any time the overlay is open to talk to Lizzie — push-to-talk, hands on the keyboard.
 
-Lizzie was designed so that your data stays yours. There is **no Lizzie server** —
-the app talks directly to your AI provider and nothing else.
+## 🔒 Private by design
 
-- **Your voice never leaves your PC.** Speech-to-text runs on a local OpenAI Whisper
-  model bundled inside the app. It works fully offline and never uploads your audio.
-- **Your API keys are encrypted on your machine.** Keys you paste into Settings are
-  encrypted at rest with **Windows DPAPI** (the OS keychain) and are never written to
-  disk in plain text, never shown back in the UI, and never sent anywhere except
-  directly to the provider you're calling.
-- **No backend. No telemetry. No accounts.** Lizzie makes requests straight from your
-  computer to Anthropic (or Google / OpenAI). We don't run a server, we don't proxy
-  your prompts, and we don't collect analytics.
-- **You own your usage.** You bring your own API key and pay your provider directly —
-  there's no subscription and no middleman.
+There is no Lizzie server. The app talks directly to your AI provider and nothing else.
 
-## 🚀 Getting Started
+- **Your voice stays on your PC.** Speech-to-text runs on a local Whisper model bundled inside the app — fully offline, never uploaded.
+- **Your keys are encrypted on your machine.** API keys are encrypted at rest with Windows DPAPI, never shown back, and never sent anywhere except your chosen provider.
+- **No backend, no telemetry, no accounts.** Requests go straight from your computer to Anthropic, Google, or OpenAI.
+- **You own your usage.** Bring your own API key and pay your provider directly.
 
-**Requirements**
+## 🚀 Getting started
+
+**You'll need**
 - Windows 10 or 11 (64-bit)
-- An **Anthropic API key** — create one at [console.anthropic.com](https://console.anthropic.com/)
-  *(Google Gemini and OpenAI keys are optional alternatives for the Prompt Polisher.)*
+- An Anthropic API key — create one at [console.anthropic.com](https://console.anthropic.com/). Google Gemini and OpenAI keys also work for the Prompt Polisher.
 
 **Install**
-1. **[Download `LizzieSetup.exe`](https://github.com/zinhmuepaing/lizzie/releases/latest/download/LizzieSetup.exe)** from the latest release.
-2. Run the installer. Because Lizzie is a new, independent app, Windows SmartScreen may
-    show *"Windows protected your PC."* Click **More info → Run anyway** — this is normal
-    for apps that aren't yet code-signed.
-3. Lizzie installs in one click and starts **in your system tray** (there's no main
-    window — that's expected). Look for the Lizzie icon near the clock.
-4. Right-click the tray icon → **Settings**, paste your **Anthropic API key**, and save.
-    It unlocks immediately — no restart needed.
-5. You're ready. Select some text anywhere and press **`Ctrl + Shift + Space`**.
 
-## ⌨️ Hotkeys
+1. [**Download `LizzieSetup.exe`**](https://github.com/zinhmuepaing/lizzie/releases/latest/download/LizzieSetup.exe) from the latest release.
+2. Run the installer.
+3. Lizzie installs in one click and starts **in your system tray** (there's no main window — that's expected). Look for the Lizzie icon near the clock.
+4. Right-click the tray icon → **Settings**, paste your **Anthropic API key**, and save. It unlocks right away.
+5. Select some text anywhere and press **`Ctrl + Shift + Space`**.
 
-| Hotkey | Action |
-|--------|--------|
-| `Ctrl + Shift + Space` | Prompt Polisher (rewrite selected text) |
-| `Ctrl + Shift + S` | DeskTutor (ask about your screen, with narration) |
-| `Ctrl + Shift + A` | DeskPilot (let Lizzie control your PC) |
-| **Hold Right Alt** | Push-to-talk while the overlay is open |
+> [!NOTE]
+> Because Lizzie is a new, independent app, Windows SmartScreen may say *"Windows protected your PC."* Click **More info → Run anyway** — this is normal for apps that aren't code-signed yet.
 
-> If another app already owns the polish hotkey, Lizzie automatically falls back to an
-> alternative and tells you which one.
+## 🧠 How it works
 
-## 🧠 Tech Stack
+Lizzie keeps as much as possible on your device:
 
-Lizzie is a native-feeling Windows app that leans on on-device models wherever it can:
-
-- **[Electron](https://www.electronjs.org/)** — the desktop shell: a tray app with a
-  frameless, always-on-top glass overlay.
-- **On-device speech-to-text** — OpenAI's **Whisper (`whisper-tiny.en`)** running fully
-  locally via **[Transformers.js](https://github.com/huggingface/transformers.js)** on the
-  **[ONNX Runtime](https://onnxruntime.ai/)**. The model is bundled in the installer and
-  never reaches out to the internet.
-- **Streaming text-to-speech** — Microsoft **Edge-TTS** (the natural "Ava" neural voice),
-  streamed progressively so narration starts instantly, with the browser's built-in
-  `speechSynthesis` as an offline fallback.
-- **AI models** — **Anthropic Claude** by default (Haiku for polishing, Sonnet for screen
-  control), with optional **Google Gemini** and **OpenAI GPT** for text polishing.
-- **Windows automation** — PowerShell + the Win32 UI Automation (UIA) API and `SendKeys`,
-  with on-screen OCR for grounding — no fragile native dependencies.
-- **Secure storage** — Windows **DPAPI** via Electron's `safeStorage` for encrypted keys.
-- **Packaging** — **electron-builder** (NSIS one-click installer).
+- 🎙️ Speech is transcribed **locally** with OpenAI Whisper.
+- 🔊 Explanations are spoken with a natural, streaming voice.
+- 🖱️ Screen control uses **built-in Windows automation** — no extra drivers.
+- 🔁 Your prompts go **directly** to the provider you choose; there's no middle layer.
 
 ## ❓ FAQ
 
-**Is Lizzie free?**
-The app is free. You bring your own AI API key and pay your provider (e.g. Anthropic)
-directly for what you use.
+<details>
+<summary><strong>Is Lizzie free?</strong></summary>
 
-**Is my data really private?**
-Yes. Your microphone audio is transcribed on-device and never uploaded. Your API keys
-are encrypted locally. There is no Lizzie backend — requests go straight from your PC to
-your chosen AI provider. See [Privacy-First](#-privacy-first) above.
+The app is free. You bring your own AI API key and pay your provider directly for what you use.
+</details>
 
-**Why does Windows warn me when I run the installer?**
-The installer isn't code-signed yet, so SmartScreen flags it as new. Choose
-**More info → Run anyway**.
+<details>
+<summary><strong>Is my data really private?</strong></summary>
 
-**Do I need to be online?**
-Voice transcription works offline. The AI features (polishing, tutoring, control) call
-your provider, so those need an internet connection.
+Yes. Your microphone audio is transcribed on your device and never uploaded, and your API keys are encrypted locally. There is no Lizzie backend — requests go straight from your PC to your chosen AI provider.
+</details>
 
-**Which Windows versions are supported?**
+<details>
+<summary><strong>Why does Windows warn me when I run the installer?</strong></summary>
+
+The installer isn't code-signed yet, so SmartScreen flags it as new. Choose **More info → Run anyway**.
+</details>
+
+<details>
+<summary><strong>Do I need to be online?</strong></summary>
+
+Voice transcription works offline. The AI features need an internet connection to reach your provider.
+</details>
+
+<details>
+<summary><strong>Which Windows versions are supported?</strong></summary>
+
 Windows 10 and 11, 64-bit.
+</details>
 
 ---
 
 <div align="center">
 
-Made with ❤️ for people who'd rather not leave their keyboard.
+[![Download for Windows](https://img.shields.io/badge/Download-for%20Windows-ec4d25?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/zinhmuepaing/lizzie/releases/latest/download/LizzieSetup.exe)
+
+**[Visit the website](https://lizzie-kappa.vercel.app/)**
+
+Built by [Zin Hmue Paing](https://github.com/zinhmuepaing)
 
 *Lizzie is an independent project and is not affiliated with Anthropic, Microsoft, Google, or OpenAI.*
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff7a52,100:ec4d25&height=110&section=footer" alt="" width="100%" />
 
 </div>

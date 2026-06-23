@@ -238,6 +238,9 @@
     .screen { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.08); background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06); min-height: 220px; }
     .screen .titlebar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid #eee; background: #fafafa; }
     .screen .titlebar i { width: 11px; height: 11px; border-radius: 50%; background: #e0e0e0; display: inline-block; }
+    .screen .titlebar i:nth-child(1) { background: #FF736A; }   /* exit */
+    .screen .titlebar i:nth-child(2) { background: #FEBC2E; }   /* minimize */
+    .screen .titlebar i:nth-child(3) { background: #19C332; }   /* full screen */
     .screen .titlebar .fname { margin-left: 8px; font-family: var(--mono); font-size: 12px; color: #86868b; }
     .screen .body { padding: 18px 20px; font-family: var(--mono); font-size: 13px; line-height: 1.9; color: #4a4a4f; }
     .screen .body .row { white-space: pre; }
@@ -276,6 +279,10 @@
     .wave i:nth-child(4) { animation-delay: 0.45s; } .wave i:nth-child(5) { animation-delay: 0.6s; }
     @keyframes wave { 0%, 100% { transform: scaleY(0.3); opacity: 0.7; } 50% { transform: scaleY(1); opacity: 1; } }
     .caption { margin-top: 10px; font-size: 0.84rem; color: var(--ink-3); }
+    .mic-hint { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 0.82rem; color: var(--ink-3); }
+    .mic-hint svg { width: 14px; height: 14px; }
+    .mic-hint b { color: var(--ink-2); font-weight: 600; }
+    #pp-model-ic { display: inline-flex; align-items: center; }
 
     /* plan steps (DeskPilot) */
     .plan { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
@@ -314,12 +321,25 @@
     .fbcard .email-in { width: 100%; border: none; border-top: 1px solid var(--line); outline: none; background: transparent; font-family: var(--sans); font-size: 0.92rem; color: var(--ink); padding: 12px 16px; }
     .fbcard .fb-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 6px; border-top: 1px solid var(--line); }
     .fbcard .contact-label { font-size: 0.82rem; font-weight: 500; color: var(--ink-3); padding-left: 4px; }
-    .send-btn { background: var(--coral); color: #fff; border: none; border-radius: 999px; padding: 10px 20px; font-family: var(--sans); font-weight: 500; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background 0.18s ease, transform 0.1s ease, opacity 0.18s ease; }
-    .send-btn:hover { background: var(--coral-hover); }
+    /* Send matches the in-app coral liquid-glass buttons (DeskTutor / DeskPilot) for a cohesive system */
+    .send-btn {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 22px;
+      border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; cursor: pointer;
+      font-family: var(--sans); font-weight: 500; font-size: 0.92rem;
+      background: linear-gradient(180deg, rgba(248, 100, 63, 0.92), rgba(225, 65, 25, 0.92));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 6px rgba(139, 32, 12, 0.22), 0 6px 18px rgba(236, 77, 37, 0.38);
+      transition: box-shadow 0.18s ease, transform 0.1s ease, opacity 0.18s ease;
+    }
+    .send-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 36%, rgba(255, 255, 255, 0) 60%); }
+    .send-btn:hover { background: linear-gradient(180deg, rgba(255, 110, 74, 0.95), rgba(233, 71, 31, 0.95)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62), inset 0 -2px 6px rgba(139, 32, 12, 0.22), 0 8px 22px rgba(236, 77, 37, 0.46); }
+    .send-btn:active { transform: scale(0.97); }
     .send-btn:disabled { opacity: 0.55; cursor: default; }
     .send-btn svg { width: 17px; height: 17px; }
     .fb-note { text-align: center; margin-top: 16px; font-size: 0.86rem; min-height: 1.2em; }
     .fb-note.ok { color: #248a3d; } .fb-note.err { color: #d70015; }
+    .gh-cta { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+    .gh-cta .lead { color: var(--ink-3); font-size: 0.92rem; }
     .botcheck { position: absolute; left: -9999px; }
     .fb-done { text-align: center; padding: 44px 24px; }
     .fb-done svg { width: 40px; height: 40px; color: var(--coral); margin-bottom: 14px; }
@@ -462,6 +482,7 @@
               <button class="ic" title="Hold to speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></button>
               <button class="coral-btn square" id="dt-ask" title="Ask" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button>
             </div>
+            <p class="mic-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg> Press <b>Right Alt</b> key to speak</p>
             <div class="statuspill" id="dt-status"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span> Center it with a grid — here's how…</div>
             <p class="caption">Narrated aloud by Ava, Lizzie's built-in voice.</p>
           </div>
@@ -490,8 +511,10 @@
             <div class="ctrlbar">
               <span class="title">Desk<b>Pilot</b></span>
               <input id="dp-input" type="text" value="Open Notepad and type my address" />
-              <button class="coral-btn" id="dp-do" title="Do it">Do it</button>
+              <button class="ic" title="Hold to speak — or hold Right Alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></button>
+              <button class="coral-btn square" id="dp-do" title="Do it" aria-label="Do it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button>
             </div>
+            <p class="mic-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg> Press <b>Right Alt</b> key to speak</p>
             <div class="statuspill" id="dp-status"><span class="wave" id="dp-wave"><i></i><i></i><i></i><i></i><i></i></span> <span id="dp-status-text">Working…</span></div>
           </div>
         </div>
@@ -576,6 +599,14 @@
         </div>
       </div>
       <p class="fb-note" id="fb-note"></p>
+
+      <div class="gh-cta reveal">
+        <span class="lead">Prefer GitHub?</span>
+        <a class="btn btn-ghost" href="https://github.com/zinhmuepaing/lizzie" target="_blank" rel="noopener noreferrer" aria-label="View Lizzie on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
     </div>
   </section>
 
@@ -627,12 +658,18 @@
       document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     }
 
-    /* ---------- Provider glyphs (minimal, monochrome) ---------- */
-    const glyphs = {
-      anthropic: '<svg class="prov" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 3h3.2L24 21h-3.3l-1.5-4h-6.8l-1.5 4H7.6L13.6 3zm-.2 5.1-2.2 5.8h4.4l-2.2-5.8z"/></svg>',
-      google: '<svg class="prov" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.3 4.2 3.8 7.7 8 8-4.2.3-7.7 3.8-8 8-.3-4.2-3.8-7.7-8-8 4.2-.3 7.7-3.8 8-8z"/></svg>',
-      openai: '<svg class="prov" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/></svg>'
-    };
+    /* ---------- Provider icons — the EXACT SVGs from the app (lazy-ai/src/renderer.js) ---------- */
+    let gemSeq = 0;
+    function providerIcon(prov) {
+      if (prov === "google") { // Gemini — real gradient mark (unique gradient id per instance)
+        const id = "gem-grad-" + gemSeq++;
+        return `<svg class="prov" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${id}" x1="0%" x2="68.73%" y1="100%" y2="30.395%"><stop offset="0%" stop-color="#1C7DFF"/><stop offset="52.021%" stop-color="#1C69FF"/><stop offset="100%" stop-color="#F0DCD6"/></linearGradient></defs><path d="M12 24A14.304 14.304 0 000 12 14.304 14.304 0 0012 0a14.305 14.305 0 0012 12 14.305 14.305 0 00-12 12" fill="url(#${id})" fill-rule="nonzero"/></svg>`;
+      }
+      if (prov === "openai") { // OpenAI mark
+        return `<svg class="prov" viewBox="0 0 256 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="#1d1d1f"><path d="M239.184 106.203a64.716 64.716 0 0 0-5.576-53.103C219.452 28.459 191 15.784 163.213 21.74A65.586 65.586 0 0 0 52.096 45.22a64.716 64.716 0 0 0-43.23 31.36c-14.31 24.602-11.061 55.634 8.033 76.74a64.665 64.665 0 0 0 5.525 53.102c14.174 24.65 42.644 37.324 70.446 31.36a64.72 64.72 0 0 0 48.754 21.744c28.481.025 53.714-18.361 62.414-45.481a64.767 64.767 0 0 0 43.229-31.36c14.137-24.558 10.875-55.423-8.083-76.483Zm-97.56 136.338a48.397 48.397 0 0 1-31.105-11.255l1.535-.87 51.67-29.825a8.595 8.595 0 0 0 4.247-7.367v-72.85l21.845 12.636c.218.111.37.32.409.563v60.367c-.056 26.818-21.783 48.545-48.601 48.601Zm-104.466-44.61a48.345 48.345 0 0 1-5.781-32.589l1.534.921 51.722 29.826a8.339 8.339 0 0 0 8.441 0l63.181-36.425v25.221a.87.87 0 0 1-.358.665l-52.335 30.184c-23.257 13.398-52.97 5.431-66.404-17.803ZM23.549 85.38a48.499 48.499 0 0 1 25.58-21.333v61.39a8.288 8.288 0 0 0 4.195 7.316l62.874 36.272-21.845 12.636a.819.819 0 0 1-.767 0L41.353 151.53c-23.211-13.454-31.171-43.144-17.804-66.405v.256Zm179.466 41.695-63.08-36.63L161.73 77.86a.819.819 0 0 1 .768 0l52.233 30.184a48.6 48.6 0 0 1-7.316 87.635v-61.391a8.544 8.544 0 0 0-4.4-7.213Zm21.742-32.69-1.535-.922-51.619-30.081a8.39 8.39 0 0 0-8.492 0L99.98 99.808V74.587a.716.716 0 0 1 .307-.665l52.233-30.133a48.652 48.652 0 0 1 72.236 50.391v.205ZM88.061 139.097l-21.845-12.585a.87.87 0 0 1-.41-.614V65.685a48.652 48.652 0 0 1 79.757-37.346l-1.535.87-51.67 29.825a8.595 8.595 0 0 0-4.246 7.367l-.051 72.697Zm11.868-25.58 28.138-16.217 28.188 16.218v32.434l-28.086 16.218-28.188-16.218-.052-32.434Z"/></svg>`;
+      }
+      return `<svg class="prov" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="#1d1d1f" fill-rule="evenodd"><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"/></svg>`; // Anthropic
+    }
     const MODELS = [
       { id: "haiku", name: "Claude Haiku 4.5", prov: "anthropic" },
       { id: "gemini", name: "Gemini 3.1 Flash Lite", prov: "google" },
@@ -649,10 +686,10 @@
 
       function render() {
         nameEl.textContent = current.name;
-        icEl.innerHTML = glyphs[current.prov];
+        icEl.innerHTML = providerIcon(current.prov);
         menu.innerHTML = MODELS.map((m) =>
           `<button class="model-item ${m.id === current.id ? "sel" : ""}" data-id="${m.id}" role="option">
-             ${glyphs[m.prov]}<span class="lbl">${m.name}</span>
+             ${providerIcon(m.prov)}<span class="lbl">${m.name}</span>
              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
            </button>`).join("");
       }
